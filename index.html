@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A Little Bit Hippy — Scope & Investment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Inconsolata:wdth,wght@125,400;125,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --mud:    #2c2416;
+    --moss:   #514619;
+    --orange: #d4521e;
+    --rust:   #bf3c10;
+    --maroon: #681704;
+    --rose:   #bc7e78;
+    --cream:  #efeae0;
+    --gray:   #e3ded8;
+    --white:  #f5f3ef;
+    --font-body:  'Atkinson Hyperlegible', system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono:  'Inconsolata', monospace;
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 32px;
+    --space-lg: 64px;
+    --space-xl: 120px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--white);
+    color: var(--mud);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    text-transform: uppercase;
+    letter-spacing: 0.20em;
+    font-size: 12px;
+    opacity: 0.4;
+    margin-bottom: var(--space-sm);
+  }
+  .eyebrow.solid { opacity: 1; color: var(--moss); }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 60px);
+    line-height: 1.05;
+    margin: 0 0 var(--space-sm) 0;
+    letter-spacing: -0.01em;
+  }
+  h1 em { color: var(--rust); font-style: italic; }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.2;
+    margin: 0 0 var(--space-sm) 0;
+  }
+  h2 em { color: var(--rose); font-style: italic; }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 0 0 var(--space-xs) 0;
+    color: var(--moss);
+  }
+
+  h4 {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 var(--space-sm) 0;
+    opacity: 0.6;
+  }
+
+  p { margin: 0 0 var(--space-sm) 0; }
+
+  .lede {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--mud);
+    max-width: 62ch;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(44,36,22,0.1);
+    margin: var(--space-lg) 0;
+  }
+
+  section { margin-bottom: var(--space-lg); }
+
+  /* Snapshot block */
+  .snapshot {
+    background: var(--mud);
+    color: var(--cream);
+    padding: 36px 32px;
+    border-radius: 4px;
+  }
+  .snapshot .eyebrow { opacity: 0.5; color: var(--cream); }
+  .snapshot dl {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xs) var(--space-md);
+    margin: 0;
+  }
+  @media (min-width: 600px) {
+    .snapshot dl { grid-template-columns: 170px 1fr; }
+  }
+  .snapshot dt {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    opacity: 0.55;
+    padding-top: 6px;
+  }
+  .snapshot dd {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--cream);
+    padding: 32px 28px;
+    border-radius: 4px;
+  }
+  .card.gray { background: var(--gray); }
+  .card.rose { background: var(--rose); color: var(--white); }
+  .card.rose h3 { color: var(--white); }
+  .card.dark { background: var(--mud); color: var(--cream); }
+  .card.dark h3 { color: var(--cream); }
+
+  /* Process steps */
+  .process {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: var(--space-md);
+    align-items: start;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid rgba(44,36,22,0.1);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--orange);
+    font-weight: 700;
+  }
+  .step-body h3 { margin-bottom: 4px; }
+  .step-body p { margin: 0; font-size: 15px; }
+
+  /* Phase cards */
+  .phase {
+    padding: 32px 28px;
+    border-radius: 4px;
+    margin-bottom: var(--space-md);
+  }
+  .phase-01 { background: var(--cream); }
+  .phase-02 { background: var(--gray); }
+  .phase-03 { background: var(--rose); color: var(--white); }
+  .phase-03 h3, .phase-03 h2 { color: var(--white); }
+  .phase-03 .price, .phase-03 .meta-line { color: var(--white); }
+
+  .phase-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+  .price {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--rust);
+    white-space: nowrap;
+  }
+  .meta-line {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    opacity: 0.6;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Line item table */
+  table.lineitems {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  table.lineitems th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    opacity: 0.5;
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid rgba(44,36,22,0.2);
+    font-weight: 700;
+  }
+  table.lineitems th.right, table.lineitems td.right { text-align: right; }
+  table.lineitems td {
+    padding: 12px 8px 12px 0;
+    border-bottom: 1px solid rgba(44,36,22,0.08);
+    vertical-align: top;
+  }
+  table.lineitems td.price-cell {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--moss);
+  }
+  table.lineitems tr.total td {
+    border-top: 2px solid var(--mud);
+    border-bottom: none;
+    padding-top: var(--space-sm);
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+  }
+  table.lineitems tr.total td.price-cell {
+    color: var(--rust);
+    font-size: 16px;
+  }
+  .item-sub {
+    display: block;
+    font-size: 13px;
+    opacity: 0.65;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Investment summary */
+  .summary {
+    background: var(--mud);
+    color: var(--cream);
+    padding: 36px 32px;
+    border-radius: 4px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+  @media (min-width: 720px) {
+    .summary-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .summary-tile {
+    border-left: 2px solid rgba(239,234,224,0.2);
+    padding-left: var(--space-sm);
+  }
+  .summary-tile .tile-num {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--cream);
+  }
+  .summary-tile .tile-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+  .summary-total {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 26px;
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(239,234,224,0.2);
+  }
+  .summary-total .num {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--rose);
+  }
+
+  /* Payment options */
+  .pay-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+  @media (min-width: 720px) {
+    .pay-grid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .pay-card {
+    padding: 28px 24px;
+    border-radius: 4px;
+    background: var(--cream);
+    border: 1px solid rgba(44,36,22,0.08);
+  }
+  .pay-card.highlight {
+    background: var(--cream);
+    border-left: 3px solid var(--orange);
+  }
+  .pay-card .label {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    color: var(--moss);
+    margin-bottom: 6px;
+  }
+  .pay-card .headline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--mud);
+    margin-bottom: var(--space-xs);
+  }
+  .pay-card .amount {
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--rust);
+    margin-bottom: var(--space-xs);
+  }
+  .pay-card p { font-size: 14px; margin: 0; opacity: 0.85; }
+
+  /* CTA */
+  .btn {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-stretch: expanded;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  /* Lists */
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.clean li {
+    padding: 10px 0 10px 22px;
+    border-bottom: 1px solid rgba(44,36,22,0.08);
+    position: relative;
+    font-size: 15px;
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: "→";
+    color: var(--orange);
+    font-family: var(--font-mono);
+    position: absolute;
+    left: 0;
+    top: 10px;
+  }
+  .card.dark ul.clean li, .phase-03 ul.clean li {
+    border-bottom-color: rgba(239,234,224,0.15);
+  }
+  .card.dark ul.clean li::before, .phase-03 ul.clean li::before {
+    color: var(--cream);
+  }
+
+  .url-pill {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--gray);
+    padding: 2px 8px;
+    letter-spacing: 0.02em;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--cream);
+    padding: 22px 26px;
+    border-left: 3px solid var(--orange);
+    margin-bottom: var(--space-lg);
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+  }
+  .toc ol li { padding: 4px 0; }
+  .toc a { color: var(--mud); text-decoration: none; border-bottom: 1px solid rgba(44,36,22,0.2); }
+  .toc a:hover { color: var(--orange); border-bottom-color: var(--orange); }
+
+  @media (max-width: 600px) {
+    .wrap { padding: var(--space-md) var(--space-sm); }
+    .card, .snapshot, .phase, .summary, .pay-card { padding: 22px 18px; }
+    .step { grid-template-columns: 36px 1fr; gap: var(--space-sm); }
+    .step-num { font-size: 22px; }
+    table.lineitems td { padding: 10px 6px 10px 0; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <div class="eyebrow">Scope & Investment · For Heidi Bundy · A Little Bit Hippy · May 15, 2026</div>
+    <h1>Heidi, here's the <em>plan</em>.</h1>
+    <p class="lede">Everything we talked about, broken into five phases over five months — so it never feels like a pillowcase full of soap to the face.</p>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="eyebrow solid">Inside</div>
+      <ol>
+        <li><a href="#snapshot">What I know about ALBH</a></li>
+        <li><a href="#process">Five phases</a></li>
+        <li><a href="#phase1">Phase 01 — Brand Guidelines</a></li>
+        <li><a href="#phase2">Phase 02 — Storefront</a></li>
+        <li><a href="#phase3">Phase 03 — Festival Floor</a></li>
+        <li><a href="#lineitems">Line-item breakdown</a></li>
+        <li><a href="#summary">Investment summary</a></li>
+        <li><a href="#payment">Payment options</a></li>
+        <li><a href="#next">What happens next</a></li>
+      </ol>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- 01 SNAPSHOT -->
+    <section id="snapshot">
+      <div class="eyebrow">Section 01</div>
+      <h2>What I <em>know</em> about ALBH</h2>
+
+      <div class="snapshot">
+        <div class="eyebrow">Public-facing signals + research</div>
+        <dl>
+          <dt>Owner</dt><dd>Heidi Bundy — has owned the store 15 years. Your 15-year anniversary is coming up this May. You make leather goods + jewelry, and repair jewelry.</dd>
+          <dt>Lineage</dt><dd>Founded 1999 in Roanoke, VA. Two locations. 27 years deep.</dd>
+          <dt>Customer love</dt><dd>94% recommend rate · 539 Facebook reviews · praised for friendly staff, clean space, reasonable prices</dd>
+          <dt>Offer mix</dt><dd>Clothing · tie-dye · jewelry · skincare · fragrance · incense · novelty · pet · psychic readings · small classes (already happening)</dd>
+          <dt>Hidden assets</dt><dd>Your hand-craft (leather + jewelry) · long-running classes · a founder origin story · two retail locations · existing festival presence</dd>
+          <dt>Gaps to close</dt><dd>SEO · homepage · classes page · festival booth · employee brand guide · brand guidelines documentation</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 PROCESS -->
+    <section id="process">
+      <div class="eyebrow">Section 02</div>
+      <h2>Five Phases: <em>each one feeding into the next.</em></h2>
+
+      <div class="process">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Brand Guidelines Documentation</h3>
+            <p>Audit + the written guidelines doc your team can hand to anyone.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Homepage Expansion</h3>
+            <p>A real front door — hero, story, locations, offer.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Classes Page</h3>
+            <p>Tie-dye and the rest, structured for search + booking.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>SEO Foundation</h3>
+            <p>Keywords, on-page basics, local SEO, meta titles and descriptions sitewide.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h3>Festival Floor</h3>
+            <p>Modular booth any staff member can set up, plus an employee brand guide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PHASES + PACKAGES -->
+    <section id="phase1">
+      <div class="eyebrow">Section 03 · The packages</div>
+      <h2>Three <em>bundles</em></h2>
+
+      <!-- PHASE 01 -->
+      <div class="phase phase-01">
+        <div class="meta-line">Phase 01 · Month 1</div>
+        <div class="phase-header">
+          <h2 style="margin: 0;">Brand Guidelines Documentation</h2>
+          <div class="price">$1,500 – $1,800</div>
+        </div>
+        <h4>Includes</h4>
+        <ul class="clean">
+          <li>Brand Architecture Audit — positioning, voice, psychographic triggers, audience hierarchy</li>
+          <li>Brand Guidelines Documentation — voice rules, do/don't examples, logo usage, color, type (PDF + editable)</li>
+        </ul>
+      </div>
+
+      <!-- PHASE 02 -->
+      <div class="phase phase-02" id="phase2">
+        <div class="meta-line">Phase 02 · Months 2–3</div>
+        <div class="phase-header">
+          <h2 style="margin: 0;">Storefront</h2>
+          <div class="price">$2,000 – $2,300</div>
+        </div>
+        <h4>Includes</h4>
+        <ul class="clean">
+          <li>Homepage Expansion — hero, founder/origin story, offer hierarchy, locations, social proof</li>
+          <li>Classes Page — tie-dye and others; structured for SEO + booking</li>
+          <li>SEO Foundation — keyword research, on-page basics, local SEO (Google Business Profile optimization), meta titles + descriptions across the site</li>
+        </ul>
+      </div>
+
+      <!-- PHASE 03 -->
+      <div class="phase phase-03" id="phase3">
+        <div class="meta-line">Phase 03 · Months 4–5</div>
+        <div class="phase-header">
+          <h2 style="margin: 0;">Festival Floor</h2>
+          <div class="price">$1,100 – $1,400</div>
+        </div>
+        <h4>Includes</h4>
+        <ul class="clean">
+          <li>Modular Festival Booth — a layout plan any staff member can set up the same way, in 3 footprint sizes (10x10, 10x20, end-cap)</li>
+          <li>Employee Brand Guide — laminated quick-ref for in-store team, voice + visual essentials, "how we talk about us" sheet</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 LINE ITEMS -->
+    <section id="lineitems">
+      <div class="eyebrow">Section 04</div>
+      <h2>Line-item <em>breakdown</em></h2>
+
+      <div class="card">
+        <h4>Phase 01 — Brand Guidelines Documentation</h4>
+        <table class="lineitems">
+          <thead>
+            <tr>
+              <th style="width: 70%;">Deliverable</th>
+              <th class="right">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Brand Architecture Audit
+                <span class="item-sub">Form-based discovery, positioning, voice, psychographic triggers, audience map</span>
+              </td>
+              <td class="price-cell">$900 – $1,100</td>
+            </tr>
+            <tr>
+              <td>Brand Guidelines Documentation
+                <span class="item-sub">Voice rules, visual rules, do/don't, delivered as PDF + editable file</span>
+              </td>
+              <td class="price-cell">$600 – $700</td>
+            </tr>
+            <tr class="total">
+              <td>Phase 01 subtotal</td>
+              <td class="price-cell">$1,500 – $1,800</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card gray" style="margin-top: var(--space-sm);">
+        <h4>Phase 02 — Storefront</h4>
+        <table class="lineitems">
+          <thead>
+            <tr>
+              <th style="width: 70%;">Deliverable</th>
+              <th class="right">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Homepage Expansion
+                <span class="item-sub">Hero rewrite, founder story block, offer hierarchy, social proof, locations module</span>
+              </td>
+              <td class="price-cell">$750 – $900</td>
+            </tr>
+            <tr>
+              <td>Classes Page
+                <span class="item-sub">Page design direction, copy, SEO structure, booking integration recs</span>
+              </td>
+              <td class="price-cell">$600 – $750</td>
+            </tr>
+            <tr>
+              <td>SEO Foundation
+                <span class="item-sub">Keyword research, on-page audit, meta titles/descriptions sitewide, Google Business Profile optimization for both locations</span>
+              </td>
+              <td class="price-cell">$650</td>
+            </tr>
+            <tr class="total">
+              <td>Phase 02 subtotal</td>
+              <td class="price-cell">$2,000 – $2,300</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-sm);">
+        <h4>Phase 03 — Festival Floor</h4>
+        <table class="lineitems">
+          <thead>
+            <tr>
+              <th style="width: 70%;">Deliverable</th>
+              <th class="right">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Modular Festival Booth
+                <span class="item-sub">Layout plan in 3 footprint sizes (10x10, 10x20, end-cap), zoning, set-up guide for staff</span>
+              </td>
+              <td class="price-cell">$700 – $900</td>
+            </tr>
+            <tr>
+              <td>Employee Brand Guide
+                <span class="item-sub">Laminated quick-ref + onboarding PDF for new hires</span>
+              </td>
+              <td class="price-cell">$400 – $500</td>
+            </tr>
+            <tr class="total">
+              <td>Phase 03 subtotal</td>
+              <td class="price-cell">$1,100 – $1,400</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 INVESTMENT SUMMARY -->
+    <section id="summary">
+      <div class="summary">
+        <div class="eyebrow">Section 05</div>
+        <h2 style="color: var(--cream);">Investment <em style="color: var(--rose);">summary</em></h2>
+        <div class="summary-grid">
+          <div class="summary-tile">
+            <div class="tile-num">$1.5K–1.8K</div>
+            <div class="tile-label">Phase 01 · Brand</div>
+          </div>
+          <div class="summary-tile">
+            <div class="tile-num">$2K–2.3K</div>
+            <div class="tile-label">Phase 02 · Storefront</div>
+          </div>
+          <div class="summary-tile">
+            <div class="tile-num">$1.1K–1.4K</div>
+            <div class="tile-label">Phase 03 · Festival</div>
+          </div>
+        </div>
+        <div class="summary-total">
+          Total project investment: <span class="num">$4,600 – $5,500</span>
+        </div>
+        <p style="opacity: 0.75; margin-top: var(--space-sm); font-size: 14px;">Phased monthly billing across five months. No surprises — every line item is fixed-bid once scope is signed.</p>
+      </div>
+    </section>
+
+    <!-- 06 PAYMENT OPTIONS -->
+    <section id="payment">
+      <div class="eyebrow">Section 06</div>
+      <h2>Payment <em>options</em></h2>
+      <p>Three ways to settle the bill. Pick whichever fits the shop.</p>
+
+      <div class="pay-grid">
+        <div class="pay-card highlight">
+          <div class="label">Option A · Best value</div>
+          <div class="headline">Pay in full</div>
+          <div class="amount">$4,140 – $4,950</div>
+          <p><strong>10% off</strong> the full project when paid in full at signature. You save $460–$550.</p>
+        </div>
+        <div class="pay-card">
+          <div class="label">Option B · Standard</div>
+          <div class="headline">Phased monthly</div>
+          <div class="amount">$4,600 – $5,500</div>
+          <p>Split across 5 months. One invoice at the start of each phase, due net 14.</p>
+        </div>
+        <div class="pay-card">
+          <div class="label">Option C · Barter</div>
+          <div class="headline">Partial trade for clothing</div>
+          <div class="amount">Let's discuss</div>
+          <p>Open to a partial trade — a portion of the project covered by clothing/merch from the shop. We'll agree on retail value together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 NOT INCLUDED -->
+    <section>
+      <div class="eyebrow">Section 07</div>
+      <h2>What's <em>not</em> in this number</h2>
+      <div class="card gray">
+        <ul class="clean">
+          <li>Printing / production costs for the booth signage and employee guide — quoted separately by your print vendor (I'll spec everything so you can get bids)</li>
+          <li>Booth physical structure (tent, tables, racks) — I'll recommend, you'll purchase</li>
+          <li>Photography — if we need new product or lifestyle photos, that's a separate line</li>
+          <li>Ongoing SEO / content management after Phase 02 wraps — available as a monthly retainer if useful</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 NEXT -->
+    <section id="next">
+      <div class="eyebrow">Section 08</div>
+      <h2>What happens <em>next</em></h2>
+      <div class="card dark">
+        <h3 style="color: var(--cream);">Three steps to start</h3>
+        <ol style="font-family: var(--font-body); font-size: 16px; line-height: 1.7; padding-left: 20px; margin: 0 0 var(--space-md) 0;">
+          <li>You pick a phase scope and a payment option.</li>
+          <li>I send the contract + the intake form for the Phase 01 audit.</li>
+          <li>We kick off within two weeks of signature. First deliverable lands within 3 weeks of kickoff.</li>
+        </ol>
+        <a class="btn" href="mailto:hello@kyraaulani.art">Ready when you are</a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.4;">End of scope · Founding Mothers Media · Prepared for A Little Bit Hippy</p>
+
+  </div>
+</body>
+</html>
